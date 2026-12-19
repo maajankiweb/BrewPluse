@@ -30,7 +30,7 @@ export default function PricingCalculator() {
           <div className="p-4 rounded-2xl bg-[#002D23]/40 border border-[#002D23] max-w-2xl mx-auto text-xs sm:text-sm text-[#F7F5EC] leading-relaxed font-normal">
             <strong className="text-[#B99A5B]">Core Pricing Rule:</strong> Cafe owners pay{' '}
             <strong className="text-white">₹0 to use BrewPluse</strong>. The{' '}
-            <strong className="text-[#B99A5B]">₹1 per-order BrewPluse fee</strong> is paid by the customer, not deducted from the cafe owner&apos;s pocket.
+            <strong className="text-[#B99A5B]">₹1 per-order BrewPluse fee</strong> is your choice: add it to the customer's bill, or let it accrue to your cafe usage account.
           </div>
         </div>
 
@@ -62,11 +62,11 @@ export default function PricingCalculator() {
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="material-symbols-outlined text-[#B99A5B] text-[18px]">check_circle</span>
-                    <span><strong>Per-order fee charged to cafe:</strong> ₹0</span>
+                    <span><strong>Per-order fee:</strong> ₹1 — cafe chooses who pays</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="material-symbols-outlined text-[#B99A5B] text-[18px]">check_circle</span>
-                    <span><strong>Setup or onboarding fees:</strong> ₹0</span>
+                    <span><strong>One-time registration verification:</strong> ₹1</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="material-symbols-outlined text-[#B99A5B] text-[18px]">check_circle</span>
@@ -87,7 +87,7 @@ export default function PricingCalculator() {
                   <span>→</span>
                 </Link>
                 <div className="text-center text-[10px] font-mono text-[#64736D] mt-2">
-                  No credit card required • Setup in &lt; 5 minutes
+                  One-time ₹1 registration verification • Setup in about 5 minutes
                 </div>
               </div>
             </div>
@@ -107,7 +107,7 @@ export default function PricingCalculator() {
                   <span className="text-xs font-mono text-[#64736D] font-semibold">/ order</span>
                 </div>
                 <div className="p-3.5 rounded-xl bg-[#002D23]/60 border border-[#002D23] text-[#F7F5EC] text-xs sm:text-sm font-bold mb-6 font-mono">
-                  The ₹1 BrewPluse fee is paid by the customer, not the cafe owner.
+                  You choose who pays the ₹1 per-order fee: the customer (added to their bill) or your cafe (accrued to your usage account).
                 </div>
                 <div className="space-y-3 text-xs sm:text-sm text-[#F7F5EC]/80 font-mono mb-6">
                   <div className="flex items-start gap-2.5">
@@ -225,10 +225,10 @@ export default function PricingCalculator() {
             Built to grow with your business.
           </div>
           <p className="text-base font-semibold text-[#B99A5B] font-mono mb-1">
-            ₹0/month software subscription. ₹0 software fee per order for cafes.
+            ₹0/month software subscription. ₹1 per-order fee, cafe chooses who pays.
           </p>
           <p className="text-xs text-[#64736D] font-mono mb-6">
-            The ₹1 fee is paid by the customer, not deducted from the cafe owner.
+            The ₹1 fee is your choice: customer pays it on their bill, or your cafe usage account accrues it.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <Link

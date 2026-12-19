@@ -1,5 +1,3 @@
-const path = require('path');
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
@@ -7,13 +5,8 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
-  webpack: (config) => {
-    config.resolve.alias = {
-      ...config.resolve.alias,
-      '@': path.resolve(__dirname, 'src'),
-    };
-    return config;
-  },
+  // Next.js 16: Turbopack is the default bundler; '@' alias comes from tsconfig paths.
+  turbopack: {},
   experimental: {
     optimizePackageImports: ['lucide-react', 'date-fns'],
   },

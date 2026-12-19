@@ -27,7 +27,7 @@ export default function WhyAndFaqSection() {
     },
     {
       feature: 'Cafe Owner Order Fee',
-      brew: '₹0 (Never charged to cafe)',
+      brew: '₹1/order — cafe chooses who pays',
       trad: 'Fixed Regardless',
       multi: 'Fixed Monthly',
     },
@@ -60,15 +60,15 @@ export default function WhyAndFaqSection() {
   const faqs = [
     {
       q: 'Is BrewPluse really free for cafe owners?',
-      a: 'Yes. Cafe owners pay ₹0 per month to use BrewPluse, with no BrewPluse software fee charged to the cafe owner per order.',
+      a: 'Yes. Cafe owners pay ₹0 per month to use BrewPluse, with a one-time ₹1 registration verification and a ₹1 per-order fee where you choose who pays — the customer on their bill, or your cafe usage account.',
     },
     {
       q: 'Why is there a ₹1 per-order fee?',
-      a: "Under BrewPluse's current India pricing model, the ₹1 BrewPluse fee is charged to the customer rather than the cafe owner. The applicable fee is clearly displayed before the customer confirms the order.",
+      a: "Registration is a one-time ₹1 verification. After that the ₹1 per-order fee is your choice: customer mode adds ₹1 to the customer's bill (shown before they confirm), cafe mode accrues ₹1 per order to your cafe usage account.",
     },
     {
       q: "Will BrewPluse deduct ₹1 from my cafe's earnings for every order?",
-      a: 'No. The ₹1 BrewPluse customer fee is not a per-order software fee charged to the cafe owner. Your cafe keeps 100% of the food and beverage order revenue.',
+      a: "Only if you choose cafe mode. In customer mode the ₹1 is added to the customer's bill and nothing is deducted from your earnings; in cafe mode ₹1 per order accrues to your usage account. Your cafe keeps 100% of the food and beverage order revenue.",
     },
     {
       q: 'Are there any other charges?',

@@ -102,7 +102,7 @@ export default function HomePage() {
                 <span className="text-[#002D23] font-bold">✔</span> Runs on any phone, tablet, or PC
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="text-[#002D23] font-bold">✔</span> Live in 15 minutes
+                <span className="text-[#002D23] font-bold">✔</span> Live in about 5 minutes
               </span>
             </div>
 
@@ -364,7 +364,7 @@ export default function HomePage() {
                     Customer-Paid ₹1 Order Fee
                   </h3>
                   <p className="text-xs text-[#64736D] leading-relaxed mb-4">
-                    The ₹1 per-order BrewPluse fee is charged to the customer at order confirmation, never deducted from your cafe&apos;s earnings. Cafe owners pay ₹0 per order.
+                    The ₹1 per-order BrewPluse fee is charged to the customer at order confirmation, never deducted from your cafe&apos;s earnings. Cafes choose per order: customer pays ₹1 extra, or cafe usage accrues ₹1.
                   </p>
                 </div>
                 <div className="pt-3 border-t border-[#DDE3DD] text-[11px] font-semibold text-[#002D23] flex items-center gap-1.5">

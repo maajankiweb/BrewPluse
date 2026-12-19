@@ -497,7 +497,7 @@ function SignupFormContent() {
         </header>
 
         {/* Form Center Wrapper */}
-        <main className="relative z-10 my-auto py-8 max-w-[420px] w-full mx-auto">
+        <main className="relative z-10 my-auto py-4 max-w-[420px] w-full mx-auto">
           {/* STEP 1: CREDENTIALS CREATION */}
           {step === 'credentials' && (
             <div className="animate-fade-in">
@@ -514,7 +514,7 @@ function SignupFormContent() {
                   Create your BrewPluse account<span className="text-amber-500">.</span>
                 </h1>
                 <p className="text-xs sm:text-[13px] text-[#9c938a] leading-relaxed mt-2.5">
-                  Set up your cafe operations, contactless ordering, and real-time counter billing.
+                  Step 1 of 3 — account details. Registration includes a one-time ₹1 verification charge; after that it's ₹0/month, plus a ₹1 per-order fee where you choose who pays (customer or cafe).
                 </p>
               </div>
 
@@ -536,7 +536,7 @@ function SignupFormContent() {
                     <input
                       type="email"
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      onChange={(e) => { setEmail(e.target.value); if (step1Error) setStep1Error(null); }}
                       placeholder="owner@yourcafe.com"
                       required
                       autoComplete="email"
@@ -555,7 +555,7 @@ function SignupFormContent() {
                     <input
                       type={showPassword ? 'text' : 'password'}
                       value={password}
-                      onChange={(e) => setPassword(e.target.value)}
+                      onChange={(e) => { setPassword(e.target.value); if (step1Error) setStep1Error(null); }}
                       placeholder="At least 8 characters"
                       required
                       autoComplete="new-password"
@@ -602,7 +602,7 @@ function SignupFormContent() {
                     <input
                       type={showConfirmPassword ? 'text' : 'password'}
                       value={confirmPassword}
-                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      onChange={(e) => { setConfirmPassword(e.target.value); if (step1Error) setStep1Error(null); }}
                       placeholder="Re-enter your password"
                       required
                       autoComplete="new-password"
@@ -625,7 +625,7 @@ function SignupFormContent() {
                     <input
                       type="checkbox"
                       checked={agreeTerms}
-                      onChange={(e) => setAgreeTerms(e.target.checked)}
+                      onChange={(e) => { setAgreeTerms(e.target.checked); if (step1Error) setStep1Error(null); }}
                       className="mt-0.5 rounded border-[#3a322b] bg-[#1b1715] text-emerald-600 focus:ring-0 focus:ring-offset-0 cursor-pointer"
                     />
                     <span className="leading-snug">
@@ -646,11 +646,10 @@ function SignupFormContent() {
                 <div className="rounded-xl border border-[#382b20] bg-[#191512] p-3 text-xs">
                   <div className="flex items-center gap-2 text-white font-medium mb-1">
                     <ShieldCheck className="w-4 h-4 text-amber-500 shrink-0" />
-                    <span>Nominal Refundable Verification</span>
+                    <span>One-time ₹1 Registration Verification</span>
                   </div>
                   <p className="text-[11px] text-[#9c938a] leading-relaxed">
-                    To prevent spam bots and ensure operational integrity, a nominal deposit (₹1.00) is authorized during onboarding and is{' '}
-                    <span className="text-emerald-400 font-medium">100% automatically refunded immediately</span>.
+                    During onboarding you pay a one-time ₹1.00 registration verification charge via Razorpay. There is no monthly subscription after that — only the ₹1 per-order fee, where you choose who pays it.
                   </p>
                 </div>
 
@@ -723,6 +722,13 @@ function SignupFormContent() {
                   <span>&rarr;</span>
                 </Link>
               </div>
+              <p className="mt-3 text-center text-[11px] text-[#736a61]">
+                Need help?{' '}
+                <a href="https://wa.me/919006543913?text=Namaste%2C%20mujhe%20BrewPluse%20cafe%20registration%20mein%20help%20chahiye" target="_blank" rel="noopener noreferrer" className="text-amber-500 hover:underline font-medium">
+                  WhatsApp support
+                </a>{' '}
+                · Operated by MaaJanki Web Tech, Bagaha · <Link href="/demo" className="text-amber-500 hover:underline font-medium">Try the demo first</Link>
+              </p>
             </div>
           )}
 
@@ -742,7 +748,7 @@ function SignupFormContent() {
                   Verify your email<span className="text-amber-500">.</span>
                 </h1>
                 <p className="text-xs sm:text-[13px] text-[#9c938a] leading-relaxed mt-2.5">
-                  We sent a 6-digit confirmation code to{' '}
+                  Step 2 of 3 — we sent a 6-digit confirmation code to{' '}
                   <span className="text-white font-medium">{email}</span>.
                 </p>
               </div>

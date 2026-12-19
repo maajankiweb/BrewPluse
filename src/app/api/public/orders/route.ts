@@ -389,7 +389,7 @@ export async function POST(request: Request) {
 
       if (conn) {
         try {
-          session = await TableSession.create(newSessionData);
+          session = await TableSession.create(newSessionData as any);
         } catch (err) {}
       }
 
@@ -473,7 +473,7 @@ export async function POST(request: Request) {
     let createdOrder: any = null;
     if (conn) {
       try {
-        createdOrder = await Order.create(orderData);
+        createdOrder = await Order.create(orderData as any);
       } catch (err) {
         console.warn('[Create Order DB note]:', err);
       }
@@ -529,8 +529,13 @@ export async function POST(request: Request) {
       });
     } catch (err) {}
 
-    // 12. Accumulate ₹1.00 (100 paise) platform usage fee for BrewPluse Owner
-    const platformBillingResult = await accumulateOrderPlatformFee(storeSlug);
+    // 12. ₹1/order platform fee: customer mode already added ₹1 to the customer
+    // bill above; cafe mode accrues ₹1 to the cafe usage account instead.
+    // Never both.
+    const platformBillingResult =
+      store.platformFeeMode === 'customer'
+        ? { accumulatedDuePaise: store.platformBilling?.accumulatedDuePaise || 0 }
+        : await accumulateOrderPlatformFee(storeSlug);
 
     // Optional test-mode Razorpay payload for backward compatibility
     let razorpayPayload: any = undefined;

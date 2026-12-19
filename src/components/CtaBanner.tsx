@@ -76,7 +76,7 @@ export default function CtaBanner() {
             <span className="text-gray-600">•</span>
             <span className="inline-flex items-center gap-1.5">
               <span className="material-symbols-outlined text-[#B99A5B] text-[15px]">credit_card_off</span>
-              <span>No credit card required</span>
+              <span>One-time ₹1 registration verification</span>
             </span>
           </div>
         </div>

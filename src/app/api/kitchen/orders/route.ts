@@ -21,7 +21,7 @@ export async function GET(request: Request) {
     }
 
     const storeId = auth.storeSlug;
-    const activeKitchenStatuses = ['placed', 'accepted', 'preparing', 'ready'];
+    const activeKitchenStatuses = ['placed', 'accepted', 'preparing', 'ready'] as const;
 
     const conn = await connectMongoDB();
     let orders: any[] = [];

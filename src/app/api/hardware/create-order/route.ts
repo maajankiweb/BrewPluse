@@ -130,7 +130,7 @@ export async function POST(req: Request) {
     try {
       const conn = await connectMongoDB();
       if (conn) {
-        await HardwareOrder.create(orderData);
+        await HardwareOrder.create(orderData as any);
       }
     } catch (e: any) {
       console.warn('[Hardware create-order] Mongo write note:', e?.message);

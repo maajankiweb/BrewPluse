@@ -385,6 +385,12 @@ function LoginFormContent() {
               <span>&rarr;</span>
             </Link>
           </div>
+          <p className="mt-3 text-center text-[11px] text-[#736a61]">
+            Need help?{' '}
+            <a href="https://wa.me/919006543913?text=Namaste%2C%20mujhe%20BrewPluse%20login%20mein%20help%20chahiye" target="_blank" rel="noopener noreferrer" className="text-amber-500 hover:underline font-medium">
+              WhatsApp support
+            </a>
+          </p>
         </main>
       </div>
 

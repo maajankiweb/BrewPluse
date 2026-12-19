@@ -21,6 +21,7 @@ export async function POST(req: Request) {
       longitude,
       gpsRadiusMeters = 100,
       paperSize = '80mm',
+      platformFeeMode,
     } = body;
 
     const cleanEmail = (session?.email || bodyEmail || '').trim().toLowerCase();
@@ -74,7 +75,7 @@ export async function POST(req: Request) {
       return NextResponse.json(
         {
           error:
-            'Unauthorized. Please complete the ₹1 setup verification or sign in to activate your cafe.',
+            'Unauthorized. Please sign in and complete the one-time ₹1 registration verification to activate your cafe.',
         },
         { status: 401 }
       );
@@ -103,6 +104,7 @@ export async function POST(req: Request) {
       longitude: longitude ? Number(longitude) : undefined,
       gpsRadiusMeters: Number(gpsRadiusMeters) || 100,
       paymentTokenVerified: isPaymentVerified,
+      platformFeeMode: platformFeeMode === 'customer' ? 'customer' : 'cafe',
       setupCompleted: true,
       printSettings: {
         paperSize: paperSize === '58mm' ? '58mm' : '80mm',
@@ -127,10 +129,11 @@ export async function POST(req: Request) {
         existingStore.longitude = storeData.longitude;
         existingStore.gpsRadiusMeters = storeData.gpsRadiusMeters;
         existingStore.paymentTokenVerified = isPaymentVerified;
+        if (platformFeeMode === 'customer' || platformFeeMode === 'cafe') existingStore.platformFeeMode = platformFeeMode;
         existingStore.setupCompleted = true;
         await existingStore.save();
       } else {
-        await Store.create(storeData);
+        await Store.create(storeData as any);
       }
 
       // Update User with storeName and cafe owner's real name

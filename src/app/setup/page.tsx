@@ -94,6 +94,7 @@ export default function SetupPage() {
   const [gpsEnabled, setGpsEnabled] = useState(true);
   const [paperWidth, setPaperWidth] = useState<'58mm' | '80mm'>('80mm');
   const [referralCode, setReferralCode] = useState<string>('');
+  const [feeMode, setFeeMode] = useState<'customer' | 'cafe'>('cafe');
   const [launching, setLaunching] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -282,7 +283,7 @@ export default function SetupPage() {
               setPaymentVerified(true);
               localStorage.setItem('brewpluse::payment_verified', 'true');
               toast.success('Account verified successfully!', {
-                description: 'Verification payment of ₹1.00 confirmed and recorded.',
+                description: 'One-time ₹1.00 registration verification confirmed and recorded.',
               });
               setTimeout(() => {
                 setCurrentState('CAFE_NAME');
@@ -485,6 +486,7 @@ export default function SetupPage() {
           gpsRadiusMeters: gpsEnabled ? geofenceRadius : 500,
           paperSize: paperWidth,
           paymentVerified: true,
+          platformFeeMode: feeMode,
           referralCode: referralCode || undefined,
         }),
       });
@@ -712,7 +714,7 @@ export default function SetupPage() {
 
                   <p className="text-neutral-300 text-xs leading-relaxed">
                     To prevent spam, fake registrations, and automated bot accounts, BrewPluse
-                    requires a nominal one-time mobile verification payment before launching your
+                    charges a one-time ₹1 registration verification before launching your
                     cafe.
                   </p>
 
@@ -730,10 +732,10 @@ export default function SetupPage() {
                     <div className="p-2.5 rounded-xl bg-white/5 border border-white/5 flex items-start gap-2">
                       <span className="text-amber-400 font-bold">💸</span>
                       <span>
-                        <strong className="text-white">100% Auto-Refunded</strong>
+                        <strong className="text-white">One-time Only</strong>
                         <br />
                         <span className="text-neutral-400">
-                          Instantly credited back to your account.
+                          No monthly subscription after registration.
                         </span>
                       </span>
                     </div>
@@ -749,7 +751,7 @@ export default function SetupPage() {
                     <div className="flex justify-between text-neutral-400">
                       <span>Verification Charge:</span>
                       <span className="font-bold text-[#eebd8e]">
-                        ₹1.00 (Refunded Automatically)
+                        ₹1.00 (one-time)
                       </span>
                     </div>
                   </div>
@@ -1192,6 +1194,44 @@ export default function SetupPage() {
                   </div>
                 </div>
 
+
+                {/* ₹1 per-order fee mode choice */}
+                <div className="w-full rounded-2xl border border-white/10 bg-[#1e1b14] p-5 space-y-3">
+                  <div className="text-white font-bold text-sm">₹1 Per-Order Fee — Who Pays?</div>
+                  <p className="text-xs text-neutral-400 leading-relaxed">
+                    BrewPluse charges ₹1 per order. You choose how: add it to the customer&apos;s
+                    bill (₹120 cappuccino → customer pays ₹121), or let it accrue to your cafe
+                    usage account (customer pays ₹120, your usage balance grows by ₹1 per order,
+                    settled later). You can change this anytime in Settings.
+                  </p>
+                  <div className="grid grid-cols-2 gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setFeeMode('customer')}
+                      className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                        feeMode === 'customer'
+                          ? 'border-[#eebd8e] bg-[#eebd8e]/10 text-white'
+                          : 'border-white/5 bg-white/5 text-neutral-400 hover:border-white/20'
+                      }`}
+                    >
+                      <p className="text-xs font-bold text-white">Customer pays</p>
+                      <p className="text-[10px] text-neutral-500 mt-0.5">₹1 added to customer bill</p>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setFeeMode('cafe')}
+                      className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                        feeMode === 'cafe'
+                          ? 'border-[#eebd8e] bg-[#eebd8e]/10 text-white'
+                          : 'border-white/5 bg-white/5 text-neutral-400 hover:border-white/20'
+                      }`}
+                    >
+                      <p className="text-xs font-bold text-white">Cafe pays</p>
+                      <p className="text-[10px] text-neutral-500 mt-0.5">₹1/order to usage account</p>
+                    </button>
+                  </div>
+                </div>
+
                 <div className="flex gap-3 pt-2">
                   <button
                     type="button"
@@ -1251,6 +1291,10 @@ export default function SetupPage() {
                       <span className="text-white font-bold">
                         {address || (latitude ? `GPS (${latitude}, ${longitude})` : 'India')}
                       </span>
+                    </div>
+                    <div className="flex justify-between border-b border-white/5 pb-2">
+                      <span className="text-neutral-500 font-medium">₹1/Order Fee Paid By</span>
+                      <span className="text-white font-bold">{feeMode === 'customer' ? 'Customer (on bill)' : 'Cafe (usage account)'}</span>
                     </div>
                     <div className="flex justify-between border-b border-white/5 pb-2">
                       <span className="text-neutral-500 font-medium">Printer Size</span>

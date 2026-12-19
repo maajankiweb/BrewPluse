@@ -74,7 +74,7 @@ export default function SystemComparison() {
               <div className="flex items-start gap-2.5">
                 <span className="text-[#002D23] font-bold text-sm shrink-0">✓</span>
                 <span>
-                  <strong>₹0/Month Forever for Cafe Owners:</strong> Zero monthly subscription and zero per-order software fees charged to the cafe. The ₹1 per-order fee is paid by the customer.
+                  <strong>₹0/Month Forever for Cafe Owners:</strong> Zero monthly subscription and zero per-order software monthly fees charged to the cafe. The ₹1 per-order fee is paid by whoever the cafe chooses: customer or cafe.
                 </span>
               </div>
               <div className="flex items-start gap-2.5">

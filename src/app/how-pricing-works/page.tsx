@@ -130,7 +130,7 @@ export default function HowPricingWorksPage() {
               </div>
               <h3 className="text-lg font-bold text-[#141210] mb-3">1. Zero Upfront License Fee</h3>
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                You never pay for software activation, onboarding fees, annual software renewal keys, or per-device terminal licenses. Access all core features freely on day one.
+                Apart from the one-time ₹1 registration verification, you never pay software activation or onboarding fees, annual software renewal keys, or per-device terminal licenses. Access all core features freely on day one.
               </p>
             </div>
 

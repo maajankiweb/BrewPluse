@@ -24,7 +24,7 @@ export default function DemoUsagePage() {
           <span>BrewPluse Usage &amp; Settlement</span>
         </h1>
         <p className="text-xs text-[#686259] dark:text-zinc-400">
-          Transparent, pay-as-you-grow cafe software. Zero monthly recurring fee lock-in.
+          Transparent, pay-as-you-grow cafe software. Zero monthly recurring fee lock-in. This demo shows cafe mode: ₹1 per order accrues to the usage account. In customer mode, the ₹1 is added to the customer's bill instead — the cafe chooses in Settings.
         </p>
       </div>
 
