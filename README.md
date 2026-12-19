@@ -1,186 +1,167 @@
-# ☕ BrewPluse — The Complete Cafe & Restaurant Operating System
+# BrewPluse — Cafe & Restaurant Operating System
 
-[![Next.js](https://img.shields.io/badge/Next.js-14.2-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-[![Capacitor](https://img.shields.io/badge/Capacitor-8-119EFF?style=for-the-badge&logo=capacitor)](https://capacitorjs.com/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-green?style=for-the-badge&logo=mongodb)](https://www.mongodb.com/)
-[![Firebase](https://img.shields.io/badge/Firebase-Admin%20%26%20Firestore-orange?style=for-the-badge&logo=firebase)](https://firebase.google.com/)
-[![Razorpay](https://img.shields.io/badge/Razorpay-Payment%20Gateway-02042B?style=for-the-badge&logo=razorpay)](https://razorpay.com/)
+[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Firebase](https://img.shields.io/badge/Firebase-Firestore_%26_Auth-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com/)
+[![Capacitor](https://img.shields.io/badge/Capacitor-8-119EFF?logo=capacitor&logoColor=white)](https://capacitorjs.com/)
 
-> **BrewPluse** is a modern, all-in-one cafe management platform, POS counter billing system, contactless QR table ordering engine, and Kitchen Display System (KDS). Built as a full-stack Next.js web application paired with an Android mobile app powered by Capacitor.
+**Live site:** [brewpluse.com](https://brewpluse.com)
 
----
+BrewPluse is a full-stack cafe/restaurant management platform: a marketing site and SEO landing pages in front, and behind login a per-store dashboard covering POS counter billing, QR table ordering, a kitchen display system (KDS), tables, menu, inventory, staff, customers, coupons and hardware ordering. A Capacitor Android project wraps the experience for mobile. The codebase contains 120+ page routes and 50 API route handlers.
 
-## 🌟 Key Highlights & Modules
+## Highlights
 
-### 1. ⚡ Smart POS Counter Billing (`/dashboard/[storeSlug]/pos`)
-- **Fast Keyboard & Touch Workflow**: Instant item search, category filters, and quick add.
-- **Dine-in, Takeaway & Delivery Modes**: Table assignment or customer contact tagging.
-- **Flexible Payments**: Supports Cash, Card, UPI, and Counter Tender.
-- **Kitchen Order Ticket (KOT)**: Generates and prints KOT tickets directly to thermal kitchen printers.
-- **58mm / 80mm ESC/POS Thermal Printing**: Instant thermal receipts with custom cafe branding.
+- **POS counter billing** (`/dashboard/[storeSlug]/pos`) — item search, dine-in/takeaway/delivery modes, table or customer tagging, cash/card/UPI tender, and thermal receipt/KOT printing support (58mm/80mm ESC/POS code in `src/lib/thermalPrinter.ts`).
+- **QR table ordering** — public customer menu at `/m/[storeSlug]` and tokenised table routes (`/t/[token]`, `/t/[token]/menu`), with guest sessions, table tokens, pay-online or pay-later flows, dynamic UPI QR and request-bill API routes.
+- **Kitchen Display System** (`/dashboard/[storeSlug]/kds`, `/kitchen`) — live order board moving tickets through placed → accepted → preparing → ready → served states (`src/lib/orderStateMachine.ts`).
+- **Store operations dashboard** — orders and live orders, menu management, inventory, tables with printable QR stickers/sheets, staff, customers, coupons, billing/usage, TV menu, social/NFC links, Google-review settings, printer/UPI/security settings and support pages.
+- **Payments** — Razorpay order creation, signature verification and webhook routes for table payments, setup fees and hardware orders, plus platform-billing settlement endpoints and a hardware store (QR stands, NFC cards) with cart.
+- **Auth & onboarding** — email/password and Google sign-in routes, OTP send/verify onboarding, forgot-password flow, staff token signing, rate limiting and audit logging utilities.
+- **AI-assisted features** — menu digitisation and assistant endpoints (Gemini/NVIDIA Nemotron route under `src/app/api/ai/`), and a "Brewie" dashboard section.
+- **Demo mode** — a parallel `/demo/*` route tree mirrors the dashboard (POS, KDS, menu, tables, inventory…) so the product can be explored without a real store; demo/seed data comes from `scripts/seed-demo-cafe.mjs`.
+- **Marketing & SEO surface** — feature, pricing, comparison, FAQ, blog and many use-case landing pages (cafe POS, QR ordering, restaurant billing, inventory, staff management…), with `sitemap.ts`, `robots.ts` and `llms.txt`.
+- **Android app** — Capacitor 8 project under `android/` with `mobile:sync` / `mobile:build` scripts.
 
-### 2. 📲 Public Customer QR Table Ordering (`/m/[storeSlug]`)
-- **App-Free Web Menu**: Customers scan table QR stickers to immediately view the interactive digital menu on their phone browser without downloading an app.
-- **Live Cart & Search**: Search items, filter by categories (Coffee, Food, Desserts, Tea), and select customizations.
-- **Promo Codes & Discounts**: Instant coupon validation (e.g. `WELCOME50`, `BREW50`).
-- **AI 5★ Google Review Booster**: Smart review generator with one-click copy and Google Maps redirection.
-
-### 3. 💳 Razorpay Online Payment Integration
-- **Direct UPI & Card Collections**: Seamless in-drawer checkout supporting Google Pay, PhonePe, Paytm, Debit/Credit Cards, and Net Banking.
-- **Cryptographic Signature Verification**: HMAC-SHA256 verification protects against spoofed or incomplete payments.
-- **Real-Time Payment Status Sync**: Automatically updates order status to `paid` and marks invoices across MongoDB and Firestore.
-- **Local Dev / Test Fallback**: Graceful mock mode allows full checkout flow testing even before production keys are configured.
-
-### 4. 🍳 Kitchen Display System — KDS (`/dashboard/[storeSlug]/kds`)
-- **Real-Time Order Kanban**: Categorizes incoming tickets into *Received*, *Preparing*, and *Ready*.
-- **Visual Timers & Alerts**: Color-coded elapsed time badges with audio cues for incoming kitchen orders.
-- **Live Sync**: Syncs with both POS orders and customer QR orders simultaneously.
-
-### 5. 🪑 Dynamic Table Management & QR Generator (`/dashboard/[storeSlug]/tables`)
-- **Visual Floor Layout**: Manage tables, section allocation, and seating capacities.
-- **Printable Table QR Stickers**: One-click SVG/PNG high-resolution QR sticker generator with custom store branding and table numbers for printing and acrylic stands.
-
-### 6. 🤖 AI Menu Digitization & Brewie Copilot
-- **Paper Menu OCR to Digital Menu**: Upload a smartphone photo of physical paper menus; Google Gemini Vision / NVIDIA Nemotron auto-extracts categories, items, and pricing into the database.
-- **Brewie AI Business Assistant**: Natural language insights for sales forecasting, top-performing dishes, and stock reordering.
-
-### 7. 🔄 Real-Time Dual Database Architecture
-- **MongoDB + Firebase Firestore**: Zero-data-loss architecture. Orders, products, and customer profiles are simultaneously synced to MongoDB for relational analytics and Firebase Firestore for instant live listeners across Android and Web.
-
-### 8. 📱 Cross-Platform Android App (Capacitor)
-- Native Android build ready under [`android/`](file:///d:/BrewPluse/android) with offline asset caching and hardware printer support.
-
----
-
-## 🏗️ Architecture & Tech Stack
+## Tech stack
 
 | Layer | Technology |
-|---|---|
-| **Framework** | Next.js 15 (App Router, Server Actions, Route Handlers) |
-| **Language** | TypeScript |
-| **Styling** | Tailwind CSS + Lucide Icons |
-| **Databases** | MongoDB (Mongoose) + Firebase Firestore & Auth |
-| **Payments** | Razorpay Node SDK & Checkout JS |
-| **Mobile Native** | Capacitor 7 (Android) |
-| **AI Vision** | Google Gemini API / NVIDIA Nemotron |
-| **Printing** | ESC/POS Thermal Printing & Web Print API |
+| --- | --- |
+| Framework | Next.js 15 (App Router, standalone output), React 18 |
+| Language | TypeScript |
+| Styling | Tailwind CSS 3, Lucide icons, GSAP |
+| Database | MongoDB via Mongoose (stores, orders, tables, payments…) |
+| Realtime / auth | Firebase Firestore + Firebase Auth (client and Admin SDK) |
+| Payments | Razorpay (orders, verification, webhooks), UPI QR |
+| Mobile | Capacitor 8 (Android) |
+| Email / OTP | Nodemailer (SMTP) |
+| Validation | Zod |
+| Tests | Node test files under `tests/` (ordering, kitchen, payments, Firestore rules…) |
 
----
-
-## 📁 Project Structure
+## Project structure
 
 ```text
 BrewPluse/
-├── android/                   # Native Android studio project (Capacitor)
+├── android/                  # Capacitor Android project
+├── docs/                     # Specs, decisions and audit notes
+├── public/                   # Logos, feature/hardware images, llms.txt
+├── scripts/                  # Demo-cafe seeding, APK build helper
 ├── src/
 │   ├── app/
-│   │   ├── api/
-│   │   │   ├── menu/          # Menu CRUD & AI OCR scanner
-│   │   │   ├── orders/        # Orders creation & status updates
-│   │   │   ├── payments/
-│   │   │   │   └── razorpay/  # Order creation & signature verification
-│   │   │   └── tables/        # Table layout endpoints
-│   │   ├── dashboard/         # Owner / Manager POS, KDS & analytics
-│   │   ├── demo/              # Interactive interactive walkthrough
-│   │   └── m/[storeSlug]/     # Customer Web QR table ordering page
-│   ├── components/            # Reusable UI components & layouts
-│   └── lib/
-│       ├── firebaseAdmin.ts   # Firebase Firestore & Auth synchronization
-│       ├── mongodb.ts         # MongoDB connection singleton
-│       ├── razorpay.ts        # Razorpay helper & cryptographic verifier
-│       └── models/            # Mongoose schemas (Order, Menu, User, Table)
-└── .env.local                 # Environment secrets
+│   │   ├── page.tsx          # Marketing homepage
+│   │   ├── features/ pricing/ faq/ blog/ …   # Landing/SEO pages
+│   │   ├── dashboard/[storeSlug]/            # Owner dashboard (POS, KDS,
+│   │   │                                     # menu, tables, staff, …)
+│   │   ├── demo/             # Mirrored demo dashboard
+│   │   ├── m/[storeSlug]/    # Public customer QR menu
+│   │   ├── t/[token]/        # Tokenised table ordering
+│   │   ├── kitchen/ hub/ status/             # Kitchen, hub, status pages
+│   │   ├── login/ signup/ setup/             # Auth and onboarding
+│   │   └── api/              # 50 route handlers: orders, payments,
+│   │                         # tables, auth, OTP, hardware, admin, AI…
+│   ├── components/           # Navbar, dashboard/demo/hardware components
+│   ├── lib/                  # Mongoose models, Firebase, Razorpay,
+│   │                         # auth, OTP, printer, rate-limit utilities
+│   └── middleware.ts
+├── tests/                    # Phase and rules tests
+├── capacitor.config.ts
+├── firebase.json             # Firestore rules/indexes, emulators
+├── firestore.rules
+├── .env.example
+└── package.json
 ```
 
----
+## Getting started
 
-## 🚀 Getting Started
-
-### 1. Prerequisites
-- Node.js 18.x or 20.x
-- MongoDB (Local or Atlas URI)
-- (Optional) Razorpay Account for live payment processing
-- (Optional) Firebase project for Firestore dual-sync
-
-### 2. Installation
+Prerequisites: Node.js 18+ and npm, a MongoDB database (local or Atlas), and — for the full feature set — Firebase and Razorpay accounts.
 
 ```bash
-# Clone the repository
 git clone https://github.com/maajankiweb/BrewPluse.git
 cd BrewPluse
-
-# Install dependencies
 npm install
+cp .env.example .env.local   # then fill in your own values
+npm run dev                  # http://localhost:3000
 ```
 
-### 3. Environment Configuration
+Useful scripts:
 
-Create or update `.env.local` in the root directory:
+```bash
+npm run build        # production build (standalone output)
+npm run start        # serve on port 3000
+npm run seed:demo    # seed a demo cafe (scripts/seed-demo-cafe.mjs)
+npm run test:rules   # Firestore rules tests via Firebase emulator
+npm run mobile:sync  # sync web assets into the Android project
+```
+
+The `/demo` routes let you explore the dashboard UI without creating a real store; treat everything there as sample data.
+
+## Environment variables
+
+Copy `.env.example` to `.env.local` and replace every value with your own. The template covers:
 
 ```env
-# MongoDB Database
-MONGODB_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/brewpluse
+# Database
+MONGODB_URI=
 
-# Razorpay Payment Gateway
-RAZORPAY_KEY_ID=rzp_test_xxxxxxxxxxxx
-RAZORPAY_KEY_SECRET=your_razorpay_secret
-NEXT_PUBLIC_RAZORPAY_KEY_ID=rzp_test_xxxxxxxxxxxx
+# Auth and guest/table sessions
+AUTH_SECRET=
+GUEST_SESSION_SECRET=
+TABLE_TOKEN_BYTES=
+PENDING_PAYMENT_TTL_MINUTES=
+MAX_ORDER_VALUE_INR=
 
-# Firebase Admin SDK (Optional for live sync)
-FIREBASE_PROJECT_ID=your-project-id
-FIREBASE_CLIENT_EMAIL=firebase-adminsdk@your-project-id.iam.gserviceaccount.com
-FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+# Email OTP (SMTP)
+SMTP_HOST=
+SMTP_PORT=
+SMTP_USER=
+SMTP_PASS=
+EMAIL_FROM=
 
-# AI Digitization (Optional)
-GEMINI_API_KEY=your_gemini_api_key
-NVIDIA_API_KEY=nvapi-your_nvidia_key
+# Runtime
+NODE_ENV=
+PORT=
+
+# Firebase web config
+NEXT_PUBLIC_FIREBASE_API_KEY=
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
+NEXT_PUBLIC_FIREBASE_APP_ID=
+NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID=
+
+# Razorpay
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+RAZORPAY_WEBHOOK_SECRET=
+NEXT_PUBLIC_RAZORPAY_KEY_ID=
 ```
 
-### 4. Running the Web Application
+Additional integrations referenced in code/docs (Firebase Admin service account, AI provider keys) must also be supplied through environment variables on the host. Never commit a filled-in `.env.local`, and rotate any credential that has ever appeared in a template, seed script or commit.
+
+## Deployment
+
+`next.config.js` uses Next.js **standalone output**, so the app can run on any Node host or container:
 
 ```bash
-# Start Next.js development server
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) to view the landing page.
-- Owner Dashboard: `http://localhost:3000/dashboard/brewpluse`
-- POS Billing: `http://localhost:3000/dashboard/brewpluse/pos`
-- Kitchen KDS: `http://localhost:3000/dashboard/brewpluse/kds`
-- Customer QR Ordering: `http://localhost:3000/m/brewpluse?table=Table%201`
-
-### 5. Building & Syncing Android App
-
-```bash
-# Build production bundle
+npm install
 npm run build
-
-# Sync assets to Android
-npx cap sync android
-
-# Open Android project in Android Studio
-npx cap open android
+npm run start
 ```
 
-### 6. Table QR Ordering & Pay-Now / Pay-Later Demo Walkthrough
+Firestore rules/indexes deploy with the Firebase CLI using `firebase.json` / `firestore.rules`. The production marketing site and app are served at [brewpluse.com](https://brewpluse.com); configure MongoDB, Firebase, Razorpay webhooks and SMTP on the host before enabling live ordering or payments. For Android, build the web app, run `npm run mobile:sync`, then open `android/` in Android Studio.
 
-1. **Create Tables & Export QR Stickers:**
-   - Navigate to `http://localhost:3000/dashboard/brewpluse/tables`.
-   - Click "Add Table" (or bulk generate 10 tables) and click "Print All QRs (A4 Sheet)" to export printable QR stickers with custom cafe branding.
-2. **Scan & Order (Customer Mobile Viewport):**
-   - Open `/t/<token>/menu` on phone or browser with responsive mobile view.
-   - Select items, customize variants/add-ons, and choose **Pay Online (Razorpay)** or **Add to Tab (Pay Later)**.
-   - Server recomputes all line totals in paise and establishes an active table session.
-3. **Live Kitchen Ticket Dispatch (KDS):**
-   - Live orders instantly appear at `http://localhost:3000/kitchen` with oldest tickets first, audible audio chimes, and privacy-stripped item preparation specs.
-   - Chef moves ticket: `Placed` -> `Accepted` -> `Preparing` -> `Ready` -> `Served`.
-4. **Settlement (Online & Cashier Counter):**
-   - Guest can view live tab, scan dynamic UPI QR, or request bill.
-   - Cashier at `http://localhost:3000/dashboard/brewpluse/live-orders` opens Table Settlement drawer to record Cash, UPI, or Card POS payment, or vacate the table.
+## Notes and disclaimer
 
----
+- Demo routes, seeded cafes, testimonials and marketing copy in this repository are sample/placeholder content — they are not evidence of real customers, revenue or savings. Pricing claims on landing pages are marketing copy; confirm current plans on the live site.
+- Payment, tax/GST, invoicing and refund behaviour must be configured and verified for your own business and jurisdiction before taking real orders. Test Razorpay in test mode first, and validate printed bills/KOTs on your actual printer hardware.
+- QR table ordering depends on correct table-token, session and payment-webhook configuration; review `firestore.rules` and the auth/session code before exposing a store publicly.
 
-## 🛡️ License & Credits
+## Contributing
 
-Built with ❤️ for modern cafes, restaurants, food trucks, and cloud kitchens by **BrewPluse**.
+Issues and pull requests are welcome. Keep changes scoped, add or update tests under `tests/` for ordering/payment logic, and never commit real store data, customer details or credentials.
+
+## Author
+
+Built and maintained by **MaaJanki Web Tech** — [maajankiwebtech.com](https://maajankiwebtech.com)
