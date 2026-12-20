@@ -161,13 +161,6 @@ export default function RootLayout({
       'Customer Loyalty Points & Scratch Cards',
       'AI Assistant BREWIE for Real-time Cafe Intelligence',
     ],
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '128',
-      bestRating: '5',
-      worstRating: '1',
-    },
   };
 
   const websiteSchema = {

@@ -178,10 +178,10 @@ function DownloadContent() {
               <p className="text-xs text-center text-[#64736D]">
                 Using iOS, Mac or Windows? Access the responsive web app at{' '}
                 <a
-                  href={storeParam ? menuUrl : 'https://app.brewpluse.com'}
+                  href={storeParam ? menuUrl : '/'}
                   className="text-[#002D23] font-bold hover:underline"
                 >
-                  {storeParam ? `${cafeName} Web Menu` : 'app.brewpluse.com'}
+                  {storeParam ? `${cafeName} Web Menu` : 'brewpluse.com'}
                 </a>
               </p>
             </div>
