@@ -9,6 +9,7 @@ const nextConfig = {
   turbopack: {},
   experimental: {
     optimizePackageImports: ['lucide-react', 'date-fns'],
+    turbopackPluginRuntimeStrategy: 'workerThreads',
   },
   async headers() {
     return [
